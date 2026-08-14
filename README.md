@@ -49,12 +49,12 @@ GitHub Pages 배포본은 `js/firebase-config.js`를 커밋된 그대로 쓰지 
 
 | 시크릿 이름 | 값 |
 | --- | --- |
-| `FIREBASE_API_KEY` | apiKey |
-| `FIREBASE_AUTH_DOMAIN` | authDomain |
-| `FIREBASE_PROJECT_ID` | projectId |
-| `FIREBASE_STORAGE_BUCKET` | storageBucket |
-| `FIREBASE_MESSAGING_SENDER_ID` | messagingSenderId |
-| `FIREBASE_APP_ID` | appId |
+| `VITE_FIREBASE_API_KEY` | apiKey |
+| `VITE_FIREBASE_AUTH_DOMAIN` | authDomain |
+| `VITE_FIREBASE_PROJECT_ID` | projectId |
+| `VITE_FIREBASE_STORAGE_BUCKET` | storageBucket |
+| `VITE_FIREBASE_MESSAGING_SENDER_ID` | messagingSenderId |
+| `VITE_FIREBASE_APP_ID` | appId |
 
 시크릿을 등록하기 전까지는 배포된 사이트의 `firebase-config.js`가 빈 값으로 생성되어
 기록 저장/랭킹 조회가 동작하지 않습니다. 시크릿 등록 후 워크플로우를 재실행(또는 재푸시)하면 반영됩니다.
