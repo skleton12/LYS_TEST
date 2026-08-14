@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>반응속도 테스트</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-screen" class="state-idle">
+    <div id="center-content">
+      <h1 id="title">반응속도 테스트</h1>
+      <p id="message">버튼을 눌러 시작하세요</p>
+      <div id="result-ms"></div>
+
+      <button id="start-btn" type="button">게임 시작</button>
+      <button id="retry-btn" type="button" class="hidden">다시하기</button>
+
+      <div id="result-panel" class="hidden">
+        <div id="nickname-form">
+          <input id="nickname-input" type="text" maxlength="12" placeholder="닉네임을 입력하세요">
+          <button id="save-btn" type="button">기록 저장</button>
+          <span id="save-status"></span>
+        </div>
+        <div id="leaderboard">
+          <h2>랭킹 TOP 10</h2>
+          <p id="best-record"></p>
+          <ol id="leaderboard-list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>
