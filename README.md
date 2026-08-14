@@ -19,7 +19,7 @@ index.html              화면 마크업
 style.css               상태별 화면 스타일
 js/game-state.js        게임 상태머신 (DOM에 의존하지 않는 순수 로직)
 js/main.js              DOM 이벤트/렌더링, Firebase 연동 호출
-js/firebase-config.js   Firebase 프로젝트 설정값 (직접 채워 넣어야 함)
+js/firebase-config.js   Firebase 프로젝트 설정값 (로컬 개발용 플레이스홀더, 배포 시 Secrets로 자동 생성됨)
 js/firebase-service.js  saveScore(ms, nickname), getTop(n) 구현
 firestore.rules         Firestore 보안 규칙
 .github/workflows/deploy.yml  GitHub Pages 배포 워크플로우
@@ -32,12 +32,32 @@ firestore.rules         Firestore 보안 규칙
 1. [Firebase 콘솔](https://console.firebase.google.com/)에서 새 프로젝트를 생성합니다.
 2. 프로젝트에서 **Firestore Database**를 생성합니다 (프로덕션 모드 권장).
 3. Firestore의 **규칙(Rules)** 탭에 이 저장소의 `firestore.rules` 내용을 붙여넣고 게시합니다.
-4. 콘솔의 **프로젝트 설정 > 일반 > 내 앱**에서 웹 앱을 추가하고, 발급된 설정값을
-   `js/firebase-config.js`의 `firebaseConfig` 객체에 채워 넣습니다.
+4. 콘솔의 **프로젝트 설정 > 일반 > 내 앱**에서 웹 앱을 추가하고, 발급된 설정값을 확인합니다.
    - Firebase 웹 설정값(apiKey 등)은 비밀값이 아니며 클라이언트에 노출되는 것이 정상입니다.
      실제 접근 제어는 3번의 Firestore 보안 규칙으로 이루어집니다.
 
-설정을 마치면 기록 저장(`saveScore`)과 랭킹 조회(`getTop`)가 정상 동작합니다.
+### 로컬 개발용 설정
+
+`js/firebase-config.js`의 `firebaseConfig` 객체에 4번에서 확인한 값을 직접 채워 넣습니다.
+이 파일은 저장소에 커밋된 플레이스홀더이며, 로컬 테스트에만 사용됩니다.
+
+### 배포용 설정 (GitHub Secrets)
+
+GitHub Pages 배포본은 `js/firebase-config.js`를 커밋된 그대로 쓰지 않고, 배포 워크플로우
+(`.github/workflows/deploy.yml`)가 아래 리포지토리 시크릿(Settings > Secrets and variables > Actions)으로
+매 배포 시 이 파일을 새로 생성합니다.
+
+| 시크릿 이름 | 값 |
+| --- | --- |
+| `FIREBASE_API_KEY` | apiKey |
+| `FIREBASE_AUTH_DOMAIN` | authDomain |
+| `FIREBASE_PROJECT_ID` | projectId |
+| `FIREBASE_STORAGE_BUCKET` | storageBucket |
+| `FIREBASE_MESSAGING_SENDER_ID` | messagingSenderId |
+| `FIREBASE_APP_ID` | appId |
+
+시크릿을 등록하기 전까지는 배포된 사이트의 `firebase-config.js`가 빈 값으로 생성되어
+기록 저장/랭킹 조회가 동작하지 않습니다. 시크릿 등록 후 워크플로우를 재실행(또는 재푸시)하면 반영됩니다.
 
 ## 로컬 실행
 
